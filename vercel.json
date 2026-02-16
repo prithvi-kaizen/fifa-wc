@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend/app.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "frontend/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "backend/app.py" },
+    { "src": "/assets/(.*)", "dest": "frontend/assets/$1" },
+    { "src": "/css/(.*)", "dest": "frontend/css/$1" },
+    { "src": "/(historical|analytics2022|methodology)\\.html", "dest": "frontend/$1.html" },
+    { "src": "/(.*)", "dest": "frontend/index.html" }
+  ]
+}

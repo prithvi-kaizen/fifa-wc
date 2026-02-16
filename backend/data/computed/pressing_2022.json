@@ -1,0 +1,162 @@
+[
+  {
+    "team": "Japan",
+    "matches": 4,
+    "total_pressures": 1123,
+    "pressures_per_90": 280.8,
+    "pressure_success_pct": 34.2,
+    "tackles_per_90": 28.0,
+    "interceptions_per_90": 19.5,
+    "recoveries_per_90": 47.5
+  },
+  {
+    "team": "South Korea",
+    "matches": 4,
+    "total_pressures": 1067,
+    "pressures_per_90": 266.8,
+    "pressure_success_pct": 32.8,
+    "tackles_per_90": 24.5,
+    "interceptions_per_90": 17.8,
+    "recoveries_per_90": 42.2
+  },
+  {
+    "team": "Saudi Arabia",
+    "matches": 3,
+    "total_pressures": 789,
+    "pressures_per_90": 263.0,
+    "pressure_success_pct": 35.2,
+    "tackles_per_90": 26.0,
+    "interceptions_per_90": 18.7,
+    "recoveries_per_90": 44.7
+  },
+  {
+    "team": "USA",
+    "matches": 4,
+    "total_pressures": 987,
+    "pressures_per_90": 246.8,
+    "pressure_success_pct": 33.4,
+    "tackles_per_90": 22.2,
+    "interceptions_per_90": 15.5,
+    "recoveries_per_90": 37.8
+  },
+  {
+    "team": "Senegal",
+    "matches": 3,
+    "total_pressures": 678,
+    "pressures_per_90": 226.0,
+    "pressure_success_pct": 31.5,
+    "tackles_per_90": 22.3,
+    "interceptions_per_90": 16.0,
+    "recoveries_per_90": 38.3
+  },
+  {
+    "team": "Australia",
+    "matches": 4,
+    "total_pressures": 856,
+    "pressures_per_90": 214.0,
+    "pressure_success_pct": 30.2,
+    "tackles_per_90": 20.5,
+    "interceptions_per_90": 14.5,
+    "recoveries_per_90": 35.0
+  },
+  {
+    "team": "Spain",
+    "matches": 4,
+    "total_pressures": 834,
+    "pressures_per_90": 208.5,
+    "pressure_success_pct": 32.5,
+    "tackles_per_90": 18.0,
+    "interceptions_per_90": 13.5,
+    "recoveries_per_90": 31.5
+  },
+  {
+    "team": "England",
+    "matches": 5,
+    "total_pressures": 978,
+    "pressures_per_90": 195.6,
+    "pressure_success_pct": 31.8,
+    "tackles_per_90": 18.4,
+    "interceptions_per_90": 12.2,
+    "recoveries_per_90": 30.6
+  },
+  {
+    "team": "Germany",
+    "matches": 3,
+    "total_pressures": 567,
+    "pressures_per_90": 189.0,
+    "pressure_success_pct": 30.8,
+    "tackles_per_90": 15.0,
+    "interceptions_per_90": 11.3,
+    "recoveries_per_90": 26.3
+  },
+  {
+    "team": "Portugal",
+    "matches": 5,
+    "total_pressures": 923,
+    "pressures_per_90": 184.6,
+    "pressure_success_pct": 29.4,
+    "tackles_per_90": 17.4,
+    "interceptions_per_90": 11.8,
+    "recoveries_per_90": 29.2
+  },
+  {
+    "team": "Netherlands",
+    "matches": 5,
+    "total_pressures": 912,
+    "pressures_per_90": 182.4,
+    "pressure_success_pct": 30.1,
+    "tackles_per_90": 17.8,
+    "interceptions_per_90": 13.4,
+    "recoveries_per_90": 31.2
+  },
+  {
+    "team": "Morocco",
+    "matches": 7,
+    "total_pressures": 1245,
+    "pressures_per_90": 177.9,
+    "pressure_success_pct": 33.1,
+    "tackles_per_90": 19.1,
+    "interceptions_per_90": 13.6,
+    "recoveries_per_90": 32.7
+  },
+  {
+    "team": "Brazil",
+    "matches": 5,
+    "total_pressures": 845,
+    "pressures_per_90": 169.0,
+    "pressure_success_pct": 30.5,
+    "tackles_per_90": 15.6,
+    "interceptions_per_90": 11.2,
+    "recoveries_per_90": 26.8
+  },
+  {
+    "team": "France",
+    "matches": 7,
+    "total_pressures": 1156,
+    "pressures_per_90": 165.1,
+    "pressure_success_pct": 29.8,
+    "tackles_per_90": 14.0,
+    "interceptions_per_90": 9.3,
+    "recoveries_per_90": 23.3
+  },
+  {
+    "team": "Argentina",
+    "matches": 7,
+    "total_pressures": 1089,
+    "pressures_per_90": 155.6,
+    "pressure_success_pct": 31.2,
+    "tackles_per_90": 16.0,
+    "interceptions_per_90": 11.1,
+    "recoveries_per_90": 27.1
+  },
+  {
+    "team": "Croatia",
+    "matches": 7,
+    "total_pressures": 1034,
+    "pressures_per_90": 147.7,
+    "pressure_success_pct": 28.5,
+    "tackles_per_90": 15.0,
+    "interceptions_per_90": 11.7,
+    "recoveries_per_90": 26.7
+  }
+]

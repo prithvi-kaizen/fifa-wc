@@ -1,0 +1,25 @@
+{
+  "overall_decisive_rate": 86.7,
+  "by_era": {
+    "Pre-1970": {
+      "total_matches": 31,
+      "decisive_matches": 30,
+      "win_rate_pct": 96.8
+    },
+    "1970-1998": {
+      "total_matches": 31,
+      "decisive_matches": 26,
+      "win_rate_pct": 83.9
+    },
+    "2002-2014": {
+      "total_matches": 16,
+      "decisive_matches": 15,
+      "win_rate_pct": 93.8
+    },
+    "2018-2022": {
+      "total_matches": 20,
+      "decisive_matches": 14,
+      "win_rate_pct": 70.0
+    }
+  }
+}

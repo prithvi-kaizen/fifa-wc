@@ -1,0 +1,478 @@
+{
+  "country_map": {
+    "Argentina": "South America",
+    "Brazil": "South America",
+    "Uruguay": "South America",
+    "Paraguay": "South America",
+    "Chile": "South America",
+    "Colombia": "South America",
+    "Peru": "South America",
+    "Ecuador": "South America",
+    "Bolivia": "South America",
+    "Venezuela": "South America",
+    "Germany": "Europe",
+    "West Germany": "Europe",
+    "East Germany": "Europe",
+    "Italy": "Europe",
+    "France": "Europe",
+    "Spain": "Europe",
+    "England": "Europe",
+    "Netherlands": "Europe",
+    "Portugal": "Europe",
+    "Belgium": "Europe",
+    "Croatia": "Europe",
+    "Sweden": "Europe",
+    "Poland": "Europe",
+    "Austria": "Europe",
+    "Hungary": "Europe",
+    "Czechoslovakia": "Europe",
+    "Czech Republic": "Europe",
+    "Slovakia": "Europe",
+    "Switzerland": "Europe",
+    "Denmark": "Europe",
+    "Norway": "Europe",
+    "Ireland": "Europe",
+    "Republic of Ireland": "Europe",
+    "Northern Ireland": "Europe",
+    "Scotland": "Europe",
+    "Wales": "Europe",
+    "Romania": "Europe",
+    "Bulgaria": "Europe",
+    "Yugoslavia": "Europe",
+    "Serbia": "Europe",
+    "Serbia and Montenegro": "Europe",
+    "Slovenia": "Europe",
+    "Bosnia and Herzegovina": "Europe",
+    "Greece": "Europe",
+    "Turkey": "Europe",
+    "Russia": "Europe",
+    "Soviet Union": "Europe",
+    "Ukraine": "Europe",
+    "Iceland": "Europe",
+    "Albania": "Europe",
+    "USA": "North America",
+    "Mexico": "North America",
+    "Costa Rica": "North America",
+    "Honduras": "North America",
+    "Canada": "North America",
+    "Jamaica": "North America",
+    "Trinidad and Tobago": "North America",
+    "Cuba": "North America",
+    "El Salvador": "North America",
+    "Haiti": "North America",
+    "Panama": "North America",
+    "Japan": "Asia",
+    "South Korea": "Asia",
+    "Saudi Arabia": "Asia",
+    "Iran": "Asia",
+    "Iraq": "Asia",
+    "China": "Asia",
+    "Australia": "Asia",
+    "Qatar": "Asia",
+    "United Arab Emirates": "Asia",
+    "Kuwait": "Asia",
+    "North Korea": "Asia",
+    "Indonesia": "Asia",
+    "Cameroon": "Africa",
+    "Nigeria": "Africa",
+    "South Africa": "Africa",
+    "Morocco": "Africa",
+    "Ghana": "Africa",
+    "Senegal": "Africa",
+    "Ivory Coast": "Africa",
+    "Algeria": "Africa",
+    "Tunisia": "Africa",
+    "Egypt": "Africa",
+    "Togo": "Africa",
+    "Angola": "Africa",
+    "DR Congo": "Africa",
+    "Zaire": "Africa",
+    "New Zealand": "Oceania"
+  },
+  "team_history": {
+    "Brazil": {
+      "appearances": [
+        1930,
+        1934,
+        1938,
+        1950,
+        1954,
+        1958,
+        1962,
+        1966,
+        1970,
+        1974,
+        1978,
+        1982,
+        1986,
+        1990,
+        1994,
+        1998,
+        2002,
+        2006,
+        2010,
+        2014,
+        2018,
+        2022
+      ],
+      "titles": [
+        1958,
+        1962,
+        1970,
+        1994,
+        2002
+      ],
+      "finals": [
+        1950,
+        1998
+      ],
+      "semi_finals": [
+        1938,
+        1974,
+        1978,
+        2014
+      ],
+      "best_finish": "Winner"
+    },
+    "Germany": {
+      "appearances": [
+        1934,
+        1938,
+        1954,
+        1958,
+        1962,
+        1966,
+        1970,
+        1974,
+        1978,
+        1982,
+        1986,
+        1990,
+        1994,
+        1998,
+        2002,
+        2006,
+        2010,
+        2014,
+        2018,
+        2022
+      ],
+      "titles": [
+        1954,
+        1974,
+        1990,
+        2014
+      ],
+      "finals": [
+        1966,
+        1982,
+        1986,
+        2002
+      ],
+      "semi_finals": [
+        1934,
+        1958,
+        1970,
+        2006,
+        2010
+      ],
+      "best_finish": "Winner"
+    },
+    "Italy": {
+      "appearances": [
+        1934,
+        1938,
+        1950,
+        1954,
+        1962,
+        1966,
+        1970,
+        1974,
+        1978,
+        1982,
+        1986,
+        1990,
+        1994,
+        1998,
+        2002,
+        2006,
+        2010,
+        2014
+      ],
+      "titles": [
+        1934,
+        1938,
+        1982,
+        2006
+      ],
+      "finals": [
+        1970,
+        1994
+      ],
+      "semi_finals": [
+        1990,
+        1978
+      ],
+      "best_finish": "Winner"
+    },
+    "Argentina": {
+      "appearances": [
+        1930,
+        1934,
+        1958,
+        1962,
+        1966,
+        1974,
+        1978,
+        1982,
+        1986,
+        1990,
+        1994,
+        1998,
+        2002,
+        2006,
+        2010,
+        2014,
+        2018,
+        2022
+      ],
+      "titles": [
+        1978,
+        1986,
+        2022
+      ],
+      "finals": [
+        1930,
+        1990,
+        2014
+      ],
+      "semi_finals": [
+        2014
+      ],
+      "best_finish": "Winner"
+    },
+    "France": {
+      "appearances": [
+        1930,
+        1934,
+        1938,
+        1954,
+        1958,
+        1966,
+        1978,
+        1982,
+        1986,
+        1998,
+        2002,
+        2006,
+        2010,
+        2014,
+        2018,
+        2022
+      ],
+      "titles": [
+        1998,
+        2018
+      ],
+      "finals": [
+        2006,
+        2022
+      ],
+      "semi_finals": [
+        1958,
+        1982,
+        1986
+      ],
+      "best_finish": "Winner"
+    },
+    "Uruguay": {
+      "appearances": [
+        1930,
+        1950,
+        1954,
+        1962,
+        1966,
+        1970,
+        1974,
+        1986,
+        1990,
+        2002,
+        2010,
+        2014,
+        2018,
+        2022
+      ],
+      "titles": [
+        1930,
+        1950
+      ],
+      "finals": [],
+      "semi_finals": [
+        1954,
+        1970,
+        2010
+      ],
+      "best_finish": "Winner"
+    },
+    "England": {
+      "appearances": [
+        1950,
+        1954,
+        1958,
+        1962,
+        1966,
+        1970,
+        1982,
+        1986,
+        1990,
+        1998,
+        2002,
+        2006,
+        2010,
+        2014,
+        2018,
+        2022
+      ],
+      "titles": [
+        1966
+      ],
+      "finals": [],
+      "semi_finals": [
+        1990,
+        2018
+      ],
+      "best_finish": "Winner"
+    },
+    "Spain": {
+      "appearances": [
+        1934,
+        1950,
+        1962,
+        1966,
+        1978,
+        1982,
+        1986,
+        1990,
+        1994,
+        1998,
+        2002,
+        2006,
+        2010,
+        2014,
+        2018,
+        2022
+      ],
+      "titles": [
+        2010
+      ],
+      "finals": [],
+      "semi_finals": [],
+      "best_finish": "Winner"
+    },
+    "Netherlands": {
+      "appearances": [
+        1934,
+        1938,
+        1974,
+        1978,
+        1990,
+        1994,
+        1998,
+        2006,
+        2010,
+        2014,
+        2022
+      ],
+      "titles": [],
+      "finals": [
+        1974,
+        1978,
+        2010
+      ],
+      "semi_finals": [
+        1998,
+        2014
+      ],
+      "best_finish": "Runner-up"
+    },
+    "Croatia": {
+      "appearances": [
+        1998,
+        2002,
+        2006,
+        2014,
+        2018,
+        2022
+      ],
+      "titles": [],
+      "finals": [
+        2018
+      ],
+      "semi_finals": [
+        1998,
+        2022
+      ],
+      "best_finish": "Runner-up"
+    },
+    "Belgium": {
+      "appearances": [
+        1930,
+        1934,
+        1938,
+        1954,
+        1970,
+        1982,
+        1986,
+        1990,
+        1994,
+        1998,
+        2002,
+        2014,
+        2018,
+        2022
+      ],
+      "titles": [],
+      "finals": [],
+      "semi_finals": [
+        1986,
+        2018
+      ],
+      "best_finish": "Third place"
+    },
+    "Portugal": {
+      "appearances": [
+        1966,
+        1986,
+        2002,
+        2006,
+        2010,
+        2014,
+        2018,
+        2022
+      ],
+      "titles": [],
+      "finals": [],
+      "semi_finals": [
+        1966,
+        2006
+      ],
+      "best_finish": "Third place"
+    },
+    "Morocco": {
+      "appearances": [
+        1970,
+        1986,
+        1994,
+        1998,
+        2018,
+        2022
+      ],
+      "titles": [],
+      "finals": [],
+      "semi_finals": [
+        2022
+      ],
+      "best_finish": "Fourth place"
+    }
+  }
+}

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="2022 FIFA World Cup advanced tactical analytics — xG analysis, pressing metrics, and tactical profiles curated from public tournament data.">
+    <title>FIFA WC 2022</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/trophy.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-logo">
+            <img src="assets/trophy.png" alt="World Cup Trophy" class="trophy-img">
+            <span>FIFA WC</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="historical.html">Historical</a></li>
+            <li><a href="analytics2022.html" class="active">2022 Analytics</a></li>
+            <li><a href="methodology.html">Methodology</a></li>
+        </ul>
+    </nav>
+
+    <!-- Dashboard -->
+    <main class="dashboard">
+        <div class="dashboard-header">
+            <h1>Qatar 2022 Tactical Analysis</h1>
+            <p>Advanced metrics curated from public tournament data sources</p>
+        </div>
+
+        <!-- Overview KPIs -->
+        <div class="kpi-row" id="overview-kpis">
+            <div class="kpi-tile">
+                <div class="kpi-value">172</div>
+                <div class="kpi-label">Total Goals</div>
+            </div>
+            <div class="kpi-tile">
+                <div class="kpi-value">2.69</div>
+                <div class="kpi-label">Goals/Match</div>
+            </div>
+            <div class="kpi-tile">
+                <div class="kpi-value">Argentina</div>
+                <div class="kpi-label">Champions</div>
+            </div>
+            <div class="kpi-tile">
+                <div class="kpi-value">Mbappe</div>
+                <div class="kpi-label">Golden Boot (8)</div>
+            </div>
+        </div>
+
+        <!-- Team Selector -->
+        <div class="controls">
+            <div class="control-group">
+                <label>Select Team</label>
+                <select id="team-select" onchange="loadTeamTactical()">
+                    <option value="">Choose a team...</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>View Mode</label>
+                <select id="view-mode" onchange="switchView()">
+                    <option value="overview">Overview</option>
+                    <option value="pressing">Pressing</option>
+                    <option value="buildup">Build-Up Play</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Team Tactical Dashboard -->
+        <div id="team-dashboard">
+            <!-- Team KPIs -->
+            <div class="kpi-row" id="team-kpis" style="display:none;"></div>
+
+            <div class="chart-grid">
+                <!-- Tactical Radar -->
+                <div class="chart-panel" id="panel-radar">
+                    <h3>Tactical Profile</h3>
+                    <div class="chart-subtitle">Composite scores across four dimensions</div>
+                    <div class="chart-container">
+                        <canvas id="chart-tactical-radar"></canvas>
+                    </div>
+                </div>
+
+                <!-- xG Analysis -->
+                <div class="chart-panel" id="panel-xg">
+                    <h3>xG vs Actual Goals</h3>
+                    <div class="chart-subtitle">Expected goals compared to actual scoring output</div>
+                    <div class="chart-container">
+                        <canvas id="chart-xg"></canvas>
+                    </div>
+                </div>
+
+                <!-- Pressing Chart -->
+                <div class="chart-panel" id="panel-pressing">
+                    <h3>Pressing Intensity</h3>
+                    <div class="chart-subtitle">Pressures, tackles, and interceptions per 90 minutes</div>
+                    <div class="chart-container">
+                        <canvas id="chart-pressing"></canvas>
+                    </div>
+                </div>
+
+                <!-- Build-Up Play -->
+                <div class="chart-panel" id="panel-buildup">
+                    <h3>Build-Up Play</h3>
+                    <div class="chart-subtitle">Progressive passes, carries, and pass accuracy</div>
+                    <div class="chart-container">
+                        <canvas id="chart-buildup"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Insights Panel -->
+            <div class="insight-panel" id="team-insights" style="display:none;">
+                <h3>Tactical Insights</h3>
+                <div id="insights-content"></div>
+            </div>
+        </div>
+
+        <!-- All Teams Comparison -->
+        <div class="chart-panel full-width" style="margin-top: var(--space-2xl);">
+            <h3>All Teams — Pressing Intensity Rankings</h3>
+            <div class="chart-subtitle">Pressures per 90 minutes across all analyzed teams</div>
+            <div class="chart-container tall">
+                <canvas id="chart-all-pressing"></canvas>
+            </div>
+        </div>
+
+        <!-- All Teams Tactical Profiles Table -->
+        <div class="insight-panel" style="margin-top: var(--space-xl);">
+            <h3>Tactical Profile Comparison</h3>
+            <div style="overflow-x: auto;">
+                <table class="data-table" id="profiles-table">
+                    <thead>
+                        <tr>
+                            <th>Team</th>
+                            <th>MP</th>
+                            <th>Goals</th>
+                            <th>xG</th>
+                            <th>Poss%</th>
+                            <th>Attack</th>
+                            <th>Defense</th>
+                            <th>Possession</th>
+                            <th>Directness</th>
+                        </tr>
+                    </thead>
+                    <tbody id="profiles-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>
+            Data curated from public sources including
+            <a href="https://github.com/statsbomb/open-data" target="_blank">StatsBomb Open Data</a> &middot;
+            <a href="methodology.html">Methodology</a>
+        </p>
+    </footer>
+
+    <script>
+        const API = '';
+        let chartsMap = {};
+        let currentTeamData = null;
+
+        function destroyChart(id) {
+            if (chartsMap[id]) { chartsMap[id].destroy(); delete chartsMap[id]; }
+        }
+
+        const chartColors = {
+            primary: '#1a1a1a',
+            gold: '#c8901e',
+            blue: '#3366ff',
+            green: '#22a867',
+            purple: '#7c3aed',
+            orange: '#e67e22',
+            red: '#e74c3c',
+            cyan: '#0891b2',
+            gridLine: '#f0f0f0',
+            tickText: '#999999',
+            tooltipBg: '#1a1a1a'
+        };
+
+        const chartDefaults = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: chartColors.tickText, font: { family: 'Inter' } } },
+                tooltip: {
+                    backgroundColor: chartColors.tooltipBg,
+                    titleColor: '#fff', bodyColor: '#ccc',
+                    borderColor: '#333', borderWidth: 1,
+                    cornerRadius: 10, padding: 12
+                }
+            },
+            scales: {
+                x: { ticks: { color: chartColors.tickText, font: { family: 'Inter', size: 11 } }, grid: { color: chartColors.gridLine } },
+                y: { ticks: { color: chartColors.tickText, font: { family: 'Inter', size: 11 } }, grid: { color: chartColors.gridLine } }
+            }
+        };
+
+        // --- Load Teams List ---
+        async function loadTeamsList() {
+            const res = await fetch(`${API}/api/2022/teams`);
+            const json = await res.json();
+            const select = document.getElementById('team-select');
+            json.data.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t.name;
+                opt.textContent = `${t.name} (${t.matches} matches)`;
+                select.appendChild(opt);
+            });
+        }
+
+        // --- Load Team Tactical ---
+        async function loadTeamTactical() {
+            const team = document.getElementById('team-select').value;
+            if (!team) {
+                document.getElementById('team-kpis').style.display = 'none';
+                document.getElementById('team-insights').style.display = 'none';
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API}/api/2022/team/${encodeURIComponent(team)}/tactical`);
+                const json = await res.json();
+                currentTeamData = json.data;
+                const p = currentTeamData.profile;
+
+                // KPIs
+                document.getElementById('team-kpis').style.display = 'grid';
+                document.getElementById('team-kpis').innerHTML = `
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${p.goals_scored}</div>
+                        <div class="kpi-label">Goals</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${p.xg_for}</div>
+                        <div class="kpi-label">xG</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${p.possession_pct}%</div>
+                        <div class="kpi-label">Possession</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${p.pass_accuracy}%</div>
+                        <div class="kpi-label">Pass Accuracy</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${p.shots_on_target}/${p.shots}</div>
+                        <div class="kpi-label">Shots on Target</div>
+                    </div>
+                `;
+
+                renderTacticalRadar(team, p.tactical_profile);
+                renderXGChart(team, p);
+                renderPressingChart(currentTeamData.pressing);
+                renderBuildupChart(team, p);
+                renderInsights(team, p);
+
+            } catch (err) {
+                console.error('Failed to load tactical data:', err);
+            }
+        }
+
+        // --- Tactical Radar ---
+        function renderTacticalRadar(team, profile) {
+            destroyChart('tactical-radar');
+            chartsMap['tactical-radar'] = new Chart(document.getElementById('chart-tactical-radar'), {
+                type: 'radar',
+                data: {
+                    labels: ['Attack Intensity', 'Defensive Solidity', 'Possession Dominance', 'Directness'],
+                    datasets: [{
+                        label: team,
+                        data: [profile.attack_intensity, profile.defensive_solidity,
+                        profile.possession_dominance, profile.directness],
+                        backgroundColor: 'rgba(26, 26, 26, 0.08)',
+                        borderColor: chartColors.primary,
+                        borderWidth: 2,
+                        pointBackgroundColor: chartColors.primary,
+                        pointRadius: 5,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0, max: 100,
+                            ticks: { stepSize: 20, color: chartColors.tickText, backdropColor: 'transparent', font: { size: 10 } },
+                            grid: { color: chartColors.gridLine },
+                            pointLabels: { color: '#555', font: { family: 'Inter', size: 12 } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: chartDefaults.plugins.tooltip
+                    }
+                }
+            });
+        }
+
+        // --- xG Chart ---
+        function renderXGChart(team, profile) {
+            destroyChart('xg');
+            chartsMap['xg'] = new Chart(document.getElementById('chart-xg'), {
+                type: 'bar',
+                data: {
+                    labels: ['Goals For', 'xG For', 'Goals Against', 'xG Against'],
+                    datasets: [{
+                        label: team,
+                        data: [profile.goals_scored, profile.xg_for, profile.goals_conceded, profile.xg_against],
+                        backgroundColor: [
+                            chartColors.primary, 'rgba(26, 26, 26, 0.4)',
+                            chartColors.red, 'rgba(231, 76, 60, 0.4)'
+                        ],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    ...chartDefaults,
+                    plugins: { ...chartDefaults.plugins, legend: { display: false } }
+                }
+            });
+        }
+
+        // --- Pressing Chart ---
+        function renderPressingChart(pressing) {
+            destroyChart('pressing');
+            if (!pressing) return;
+
+            chartsMap['pressing'] = new Chart(document.getElementById('chart-pressing'), {
+                type: 'bar',
+                data: {
+                    labels: ['Pressures/90', 'Tackles/90', 'Interceptions/90', 'Recoveries/90'],
+                    datasets: [{
+                        label: 'Per 90 Minutes',
+                        data: [pressing.pressures_per_90, pressing.tackles_per_90,
+                        pressing.interceptions_per_90, pressing.recoveries_per_90],
+                        backgroundColor: [
+                            chartColors.primary, chartColors.blue,
+                            chartColors.green, chartColors.purple
+                        ],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    ...chartDefaults,
+                    plugins: { ...chartDefaults.plugins, legend: { display: false } }
+                }
+            });
+        }
+
+        // --- Build-Up Chart ---
+        function renderBuildupChart(team, profile) {
+            destroyChart('buildup');
+            chartsMap['buildup'] = new Chart(document.getElementById('chart-buildup'), {
+                type: 'bar',
+                data: {
+                    labels: ['Prog. Passes', 'Prog. Carries', 'Pass Accuracy %', 'Possession %'],
+                    datasets: [{
+                        label: team,
+                        data: [
+                            profile.progressive_passes / profile.matches_played,
+                            profile.progressive_carries / profile.matches_played,
+                            profile.pass_accuracy,
+                            profile.possession_pct
+                        ],
+                        backgroundColor: [
+                            chartColors.cyan, chartColors.orange,
+                            chartColors.green, chartColors.purple
+                        ],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    ...chartDefaults,
+                    plugins: { ...chartDefaults.plugins, legend: { display: false } }
+                }
+            });
+        }
+
+        // --- Insights ---
+        function renderInsights(team, profile) {
+            document.getElementById('team-insights').style.display = 'block';
+            const tp = profile.tactical_profile;
+            const xgDiff = (profile.goals_scored - profile.xg_for).toFixed(1);
+            const xgSign = xgDiff > 0 ? '+' : '';
+
+            let style = '';
+            if (tp.attack_intensity > 75 && tp.directness > 70) style = 'Counter-attacking / Direct';
+            else if (tp.possession_dominance > 70 && tp.directness < 55) style = 'Possession-based / Patient';
+            else if (tp.defensive_solidity > 75) style = 'Defensively Solid / Compact';
+            else if (tp.attack_intensity > 70) style = 'Attack-minded / Aggressive';
+            else style = 'Balanced / Flexible';
+
+            document.getElementById('insights-content').innerHTML = `
+                <div class="kpi-row" style="margin-bottom: var(--space-lg);">
+                    <div class="kpi-tile">
+                        <div class="kpi-value" style="font-size: 1.1rem;">${style}</div>
+                        <div class="kpi-label">Playing Style</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value" style="color: ${xgDiff > 0 ? 'var(--accent-green)' : 'var(--accent-red)'};">${xgSign}${xgDiff}</div>
+                        <div class="kpi-label">xG Overperformance</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${(profile.shots_on_target / profile.shots * 100).toFixed(0)}%</div>
+                        <div class="kpi-label">Shot Accuracy</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${profile.pressure_success_pct}%</div>
+                        <div class="kpi-label">Pressure Success</div>
+                    </div>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.7;">
+                    <strong>${team}</strong> played ${profile.matches_played} matches scoring ${profile.goals_scored} goals
+                    (${(profile.goals_scored / profile.matches_played).toFixed(1)}/match) against an xG of ${profile.xg_for}.
+                    They recorded ${profile.passes_completed} completed passes at ${profile.pass_accuracy}% accuracy,
+                    with ${profile.progressive_passes} progressive passes and ${profile.progressive_carries} progressive carries.
+                    Defensively, they made ${profile.tackles} tackles and ${profile.interceptions} interceptions across the tournament.
+                </p>
+            `;
+        }
+
+        // --- All Teams Pressing ---
+        async function loadAllPressing() {
+            const res = await fetch(`${API}/api/2022/pressing`);
+            const json = await res.json();
+            const data = json.data;
+
+            destroyChart('all-pressing');
+            chartsMap['all-pressing'] = new Chart(document.getElementById('chart-all-pressing'), {
+                type: 'bar',
+                data: {
+                    labels: data.map(d => d.team),
+                    datasets: [
+                        {
+                            label: 'Pressures/90',
+                            data: data.map(d => d.pressures_per_90),
+                            backgroundColor: chartColors.primary,
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Recoveries/90',
+                            data: data.map(d => d.recoveries_per_90),
+                            backgroundColor: 'rgba(26, 26, 26, 0.3)',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    ...chartDefaults,
+                    indexAxis: 'y'
+                }
+            });
+        }
+
+        // --- All Teams Profiles Table ---
+        async function loadProfilesTable() {
+            const res = await fetch(`${API}/api/2022/tactical-profiles`);
+            const json = await res.json();
+
+            document.getElementById('profiles-tbody').innerHTML = json.data.map(t => {
+                const tp = t.tactical_profile;
+                return `<tr>
+                    <td class="highlight-cell">${t.team}</td>
+                    <td>${t.matches_played}</td>
+                    <td>${t.goals_scored}</td>
+                    <td>${t.xg_for}</td>
+                    <td>${t.possession_pct}%</td>
+                    <td style="color: ${tp.attack_intensity > 70 ? 'var(--accent-green)' : 'var(--text-secondary)'};">${tp.attack_intensity}</td>
+                    <td style="color: ${tp.defensive_solidity > 70 ? 'var(--accent-cyan)' : 'var(--text-secondary)'};">${tp.defensive_solidity}</td>
+                    <td style="color: ${tp.possession_dominance > 70 ? 'var(--accent-purple)' : 'var(--text-secondary)'};">${tp.possession_dominance}</td>
+                    <td style="color: ${tp.directness > 70 ? 'var(--accent-gold)' : 'var(--text-secondary)'};">${tp.directness}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        // --- View Mode Switching ---
+        function switchView() {
+            const mode = document.getElementById('view-mode').value;
+            const panels = {
+                'panel-radar': ['overview', 'buildup'],
+                'panel-xg': ['overview'],
+                'panel-pressing': ['overview', 'pressing'],
+                'panel-buildup': ['overview', 'buildup']
+            };
+
+            Object.entries(panels).forEach(([id, modes]) => {
+                const el = document.getElementById(id);
+                el.style.display = modes.includes(mode) ? 'block' : 'none';
+            });
+        }
+
+        // --- Init ---
+        async function init() {
+            await loadTeamsList();
+            await Promise.all([loadAllPressing(), loadProfilesTable()]);
+        }
+
+        init();
+
+        // Nav scroll
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').style.background =
+                window.scrollY > 50 ? 'rgba(250, 250, 250, 0.97)' : 'rgba(250, 250, 250, 0.92)';
+        });
+    </script>
+</body>
+
+</html>

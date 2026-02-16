@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="World Cup Intelligence — A research-grade visual analytics platform analyzing every FIFA World Cup from 1930 to 2022 with advanced tactical insights.">
+    <title>World Cup Intelligence | FIFA Analytics 1930-2022</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/trophy.png">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-logo">
+            <img src="assets/trophy.png" alt="World Cup Trophy" class="trophy-img">
+            <span>FIFA WC</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="historical.html">Historical</a></li>
+            <li><a href="analytics2022.html">2022 Analytics</a></li>
+            <li><a href="methodology.html">Methodology</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                Football Analytics
+            </div>
+            <h1>
+                <span class="highlight">92 Years</span> of<br>
+                World Cup History
+            </h1>
+            <p class="hero-subtitle">
+                From Uruguay 1930 to Qatar 2022.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat animate-in stagger-1">
+                    <div class="number" id="stat-tournaments">22</div>
+                    <div class="label">Tournaments</div>
+                </div>
+                <div class="hero-stat animate-in stagger-2">
+                    <div class="number" id="stat-matches">964</div>
+                    <div class="label">Matches Played</div>
+                </div>
+                <div class="hero-stat animate-in stagger-3">
+                    <div class="number" id="stat-goals">2,720</div>
+                    <div class="label">Goals Scored</div>
+                </div>
+                <div class="hero-stat animate-in stagger-4">
+                    <div class="number" id="stat-nations">80+</div>
+                    <div class="label">Nations</div>
+                </div>
+            </div>
+            <a href="historical.html" class="hero-cta">
+                Explore the Data &rarr;
+            </a>
+        </div>
+    </section>
+
+    <!-- Insight Preview Cards -->
+    <section class="cards-section" id="cards">
+        <div class="section-header">
+            <h2>Choose Your Lens</h2>
+            <p>Three analytical dimensions to explore World Cup football</p>
+        </div>
+        <div class="cards-grid">
+            <a href="historical.html" class="card animate-in stagger-1" id="card-historical">
+                <div class="card-icon">01</div>
+                <h3>Historical Trends</h3>
+                <p>
+                    Goals per match, draw rates, clean sheet frequency, and scoring patterns
+                    across 22 tournaments. See how the beautiful game evolved from 1930 to today.
+                </p>
+                <span class="card-link">View Trends &rarr;</span>
+            </a>
+            <a href="historical.html#eras" class="card animate-in stagger-2" id="card-eras">
+                <div class="card-icon">02</div>
+                <h3>Continental Dominance & Eras</h3>
+                <p>
+                    Which confederations dominated which decades? Track competitive balance,
+                    team consistency, and the shifting geography of football power.
+                </p>
+                <span class="card-link">Compare Eras &rarr;</span>
+            </a>
+            <a href="analytics2022.html" class="card animate-in stagger-3" id="card-2022">
+                <div class="card-icon">03</div>
+                <h3>2022 Tactical Analysis</h3>
+                <p>
+                    xG modeling, pressing intensity, passing networks, and
+                    tactical profiles for every team in the Qatar 2022 World Cup.
+                </p>
+                <span class="card-link">Deep Dive &rarr;</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Quick Stats Ribbon -->
+    <section class="cards-section" style="padding-top: 0;">
+        <div class="kpi-row" id="kpi-row">
+            <div class="kpi-tile animate-in stagger-1">
+                <div class="kpi-value" id="kpi-gpm">2.69</div>
+                <div class="kpi-label">Goals per Match (2022)</div>
+            </div>
+            <div class="kpi-tile animate-in stagger-2">
+                <div class="kpi-value" id="kpi-titles">5</div>
+                <div class="kpi-label">Brazil Titles (Most)</div>
+            </div>
+            <div class="kpi-tile animate-in stagger-3">
+                <div class="kpi-value" id="kpi-winner">Argentina</div>
+                <div class="kpi-label">2022 Champions</div>
+            </div>
+            <div class="kpi-tile animate-in stagger-4">
+                <div class="kpi-value" id="kpi-topscorer">8</div>
+                <div class="kpi-label">Mbappe Goals (2022)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>
+            World Cup Intelligence — Data sourced from
+            <a href="https://github.com/statsbomb/open-data" target="_blank">StatsBomb Open Data</a>,
+            <a href="https://www.kaggle.com/datasets/abecklas/fifa-world-cup" target="_blank">Kaggle</a>, and
+            <a href="https://www.fifa.com" target="_blank">FIFA Archives</a>.
+            <br>
+            <a href="methodology.html">View Data Sources & Methodology</a>
+        </p>
+    </footer>
+
+    <script>
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            nav.style.background = window.scrollY > 50
+                ? 'rgba(250, 250, 250, 0.97)'
+                : 'rgba(250, 250, 250, 0.92)';
+        });
+
+        // Intersection observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>

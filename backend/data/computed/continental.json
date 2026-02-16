@@ -1,0 +1,17 @@
+[
+  {
+    "continent": "Africa",
+    "titles": 0,
+    "semi_final_plus": 1
+  },
+  {
+    "continent": "Europe",
+    "titles": 12,
+    "semi_final_plus": 44
+  },
+  {
+    "continent": "South America",
+    "titles": 10,
+    "semi_final_plus": 23
+  }
+]

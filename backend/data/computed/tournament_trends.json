@@ -1,0 +1,398 @@
+[
+  {
+    "year": 1930,
+    "host": "Uruguay",
+    "winner": "Uruguay",
+    "teams": 13,
+    "matches": 18,
+    "goals": 70,
+    "goals_per_match": 3.89,
+    "avg_goals_per_team": 5.38,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.333,
+    "attendance": 590549,
+    "top_scorer": {
+      "name": "Guillermo Stábile",
+      "country": "Argentina",
+      "goals": 8
+    }
+  },
+  {
+    "year": 1934,
+    "host": "Italy",
+    "winner": "Italy",
+    "teams": 16,
+    "matches": 17,
+    "goals": 70,
+    "goals_per_match": 4.12,
+    "avg_goals_per_team": 4.38,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.5,
+    "attendance": 363000,
+    "top_scorer": {
+      "name": "Oldřich Nejedlý",
+      "country": "Czechoslovakia",
+      "goals": 5
+    }
+  },
+  {
+    "year": 1938,
+    "host": "France",
+    "winner": "Italy",
+    "teams": 15,
+    "matches": 18,
+    "goals": 84,
+    "goals_per_match": 4.67,
+    "avg_goals_per_team": 5.6,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.0,
+    "attendance": 375700,
+    "top_scorer": {
+      "name": "Leônidas",
+      "country": "Brazil",
+      "goals": 7
+    }
+  },
+  {
+    "year": 1950,
+    "host": "Brazil",
+    "winner": "Uruguay",
+    "teams": 13,
+    "matches": 22,
+    "goals": 88,
+    "goals_per_match": 4.0,
+    "avg_goals_per_team": 6.77,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.667,
+    "attendance": 1045246,
+    "top_scorer": {
+      "name": "Ademir",
+      "country": "Brazil",
+      "goals": 8
+    }
+  },
+  {
+    "year": 1954,
+    "host": "Switzerland",
+    "winner": "West Germany",
+    "teams": 16,
+    "matches": 26,
+    "goals": 140,
+    "goals_per_match": 5.38,
+    "avg_goals_per_team": 8.75,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.0,
+    "attendance": 768607,
+    "top_scorer": {
+      "name": "Sándor Kocsis",
+      "country": "Hungary",
+      "goals": 11
+    }
+  },
+  {
+    "year": 1958,
+    "host": "Sweden",
+    "winner": "Brazil",
+    "teams": 16,
+    "matches": 35,
+    "goals": 126,
+    "goals_per_match": 3.6,
+    "avg_goals_per_team": 7.88,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.333,
+    "attendance": 819810,
+    "top_scorer": {
+      "name": "Just Fontaine",
+      "country": "France",
+      "goals": 13
+    }
+  },
+  {
+    "year": 1962,
+    "host": "Chile",
+    "winner": "Brazil",
+    "teams": 16,
+    "matches": 32,
+    "goals": 89,
+    "goals_per_match": 2.78,
+    "avg_goals_per_team": 5.56,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.333,
+    "attendance": 893172,
+    "top_scorer": {
+      "name": "Garrincha",
+      "country": "Brazil",
+      "goals": 4
+    }
+  },
+  {
+    "year": 1966,
+    "host": "England",
+    "winner": "England",
+    "teams": 16,
+    "matches": 32,
+    "goals": 89,
+    "goals_per_match": 2.78,
+    "avg_goals_per_team": 5.56,
+    "draw_rate": 0.25,
+    "clean_sheet_pct": 0.5,
+    "attendance": 1563135,
+    "top_scorer": {
+      "name": "Eusébio",
+      "country": "Portugal",
+      "goals": 9
+    }
+  },
+  {
+    "year": 1970,
+    "host": "Mexico",
+    "winner": "Brazil",
+    "teams": 16,
+    "matches": 32,
+    "goals": 95,
+    "goals_per_match": 2.97,
+    "avg_goals_per_team": 5.94,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.2,
+    "attendance": 1603975,
+    "top_scorer": {
+      "name": "Gerd Müller",
+      "country": "West Germany",
+      "goals": 10
+    }
+  },
+  {
+    "year": 1974,
+    "host": "West Germany",
+    "winner": "West Germany",
+    "teams": 16,
+    "matches": 38,
+    "goals": 97,
+    "goals_per_match": 2.55,
+    "avg_goals_per_team": 6.06,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.75,
+    "attendance": 1865753,
+    "top_scorer": {
+      "name": "Grzegorz Lato",
+      "country": "Poland",
+      "goals": 7
+    }
+  },
+  {
+    "year": 1978,
+    "host": "Argentina",
+    "winner": "Argentina",
+    "teams": 16,
+    "matches": 38,
+    "goals": 102,
+    "goals_per_match": 2.68,
+    "avg_goals_per_team": 6.38,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.333,
+    "attendance": 1545791,
+    "top_scorer": {
+      "name": "Mario Kempes",
+      "country": "Argentina",
+      "goals": 6
+    }
+  },
+  {
+    "year": 1982,
+    "host": "Spain",
+    "winner": "Italy",
+    "teams": 24,
+    "matches": 52,
+    "goals": 146,
+    "goals_per_match": 2.81,
+    "avg_goals_per_team": 6.08,
+    "draw_rate": 0.4,
+    "clean_sheet_pct": 0.2,
+    "attendance": 2109723,
+    "top_scorer": {
+      "name": "Paolo Rossi",
+      "country": "Italy",
+      "goals": 6
+    }
+  },
+  {
+    "year": 1986,
+    "host": "Mexico",
+    "winner": "Argentina",
+    "teams": 24,
+    "matches": 52,
+    "goals": 132,
+    "goals_per_match": 2.54,
+    "avg_goals_per_team": 5.5,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.333,
+    "attendance": 2394031,
+    "top_scorer": {
+      "name": "Gary Lineker",
+      "country": "England",
+      "goals": 6
+    }
+  },
+  {
+    "year": 1990,
+    "host": "Italy",
+    "winner": "West Germany",
+    "teams": 24,
+    "matches": 52,
+    "goals": 115,
+    "goals_per_match": 2.21,
+    "avg_goals_per_team": 4.79,
+    "draw_rate": 0.333,
+    "clean_sheet_pct": 0.333,
+    "attendance": 2516215,
+    "top_scorer": {
+      "name": "Salvatore Schillaci",
+      "country": "Italy",
+      "goals": 6
+    }
+  },
+  {
+    "year": 1994,
+    "host": "United States",
+    "winner": "Brazil",
+    "teams": 24,
+    "matches": 52,
+    "goals": 141,
+    "goals_per_match": 2.71,
+    "avg_goals_per_team": 5.88,
+    "draw_rate": 0.25,
+    "clean_sheet_pct": 0.25,
+    "attendance": 3587538,
+    "top_scorer": {
+      "name": "Oleg Salenko",
+      "country": "Russia",
+      "goals": 6
+    }
+  },
+  {
+    "year": 1998,
+    "host": "France",
+    "winner": "France",
+    "teams": 32,
+    "matches": 64,
+    "goals": 171,
+    "goals_per_match": 2.67,
+    "avg_goals_per_team": 5.34,
+    "draw_rate": 0.25,
+    "clean_sheet_pct": 0.5,
+    "attendance": 2785100,
+    "top_scorer": {
+      "name": "Davor Šuker",
+      "country": "Croatia",
+      "goals": 6
+    }
+  },
+  {
+    "year": 2002,
+    "host": "South Korea / Japan",
+    "winner": "Brazil",
+    "teams": 32,
+    "matches": 64,
+    "goals": 161,
+    "goals_per_match": 2.52,
+    "avg_goals_per_team": 5.03,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.8,
+    "attendance": 2705197,
+    "top_scorer": {
+      "name": "Ronaldo",
+      "country": "Brazil",
+      "goals": 8
+    }
+  },
+  {
+    "year": 2006,
+    "host": "Germany",
+    "winner": "Italy",
+    "teams": 32,
+    "matches": 64,
+    "goals": 147,
+    "goals_per_match": 2.3,
+    "avg_goals_per_team": 4.59,
+    "draw_rate": 0.333,
+    "clean_sheet_pct": 0.333,
+    "attendance": 3359439,
+    "top_scorer": {
+      "name": "Miroslav Klose",
+      "country": "Germany",
+      "goals": 5
+    }
+  },
+  {
+    "year": 2010,
+    "host": "South Africa",
+    "winner": "Spain",
+    "teams": 32,
+    "matches": 64,
+    "goals": 145,
+    "goals_per_match": 2.27,
+    "avg_goals_per_team": 4.53,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.75,
+    "attendance": 3178856,
+    "top_scorer": {
+      "name": "Thomas Müller",
+      "country": "Germany",
+      "goals": 5
+    }
+  },
+  {
+    "year": 2014,
+    "host": "Brazil",
+    "winner": "Germany",
+    "teams": 32,
+    "matches": 64,
+    "goals": 171,
+    "goals_per_match": 2.67,
+    "avg_goals_per_team": 5.34,
+    "draw_rate": 0.0,
+    "clean_sheet_pct": 0.25,
+    "attendance": 3386810,
+    "top_scorer": {
+      "name": "James Rodríguez",
+      "country": "Colombia",
+      "goals": 6
+    }
+  },
+  {
+    "year": 2018,
+    "host": "Russia",
+    "winner": "France",
+    "teams": 32,
+    "matches": 64,
+    "goals": 169,
+    "goals_per_match": 2.64,
+    "avg_goals_per_team": 5.28,
+    "draw_rate": 0.2,
+    "clean_sheet_pct": 0.4,
+    "attendance": 3031768,
+    "top_scorer": {
+      "name": "Harry Kane",
+      "country": "England",
+      "goals": 6
+    }
+  },
+  {
+    "year": 2022,
+    "host": "Qatar",
+    "winner": "Argentina",
+    "teams": 32,
+    "matches": 64,
+    "goals": 172,
+    "goals_per_match": 2.69,
+    "avg_goals_per_team": 5.38,
+    "draw_rate": 0.333,
+    "clean_sheet_pct": 0.4,
+    "attendance": 3404252,
+    "top_scorer": {
+      "name": "Kylian Mbappé",
+      "country": "France",
+      "goals": 8
+    }
+  }
+]

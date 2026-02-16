@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Historical FIFA World Cup analytics — goals per match trends, continental dominance, team consistency, and competitive balance from 1930 to 2022.">
+    <title>Historical Analysis | World Cup Intelligence</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/trophy.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-logo">
+            <img src="assets/trophy.png" alt="World Cup Trophy" class="trophy-img">
+            <span>FIFA WC</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="historical.html" class="active">Historical</a></li>
+            <li><a href="analytics2022.html">2022 Analytics</a></li>
+            <li><a href="methodology.html">Methodology</a></li>
+        </ul>
+    </nav>
+
+    <!-- Dashboard -->
+    <main class="dashboard">
+        <div class="dashboard-header">
+            <h1>Historical Analysis 1930-2022</h1>
+            <p>Longitudinal trends across 22 FIFA World Cup tournaments</p>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="kpi-row" id="kpi-row"></div>
+
+        <!-- Tabs -->
+        <div class="tabs" id="main-tabs">
+            <button class="tab-btn active" data-tab="trends" onclick="switchTab('trends')">
+                Tournament Trends
+            </button>
+            <button class="tab-btn" data-tab="continental" onclick="switchTab('continental')">
+                Continental
+            </button>
+            <button class="tab-btn" data-tab="teams" onclick="switchTab('teams')">
+                Team Analysis
+            </button>
+            <button class="tab-btn" data-tab="comparison" onclick="switchTab('comparison')">
+                Compare
+            </button>
+        </div>
+
+        <!-- Tab: Tournament Trends -->
+        <div class="tab-content" id="tab-trends">
+            <div class="chart-grid">
+                <div class="chart-panel">
+                    <h3>Goals Per Match</h3>
+                    <div class="chart-subtitle">Average goals scored per match in each tournament</div>
+                    <div class="chart-container">
+                        <canvas id="chart-gpm"></canvas>
+                    </div>
+                </div>
+                <div class="chart-panel">
+                    <h3>Total Goals & Matches</h3>
+                    <div class="chart-subtitle">Tournament scale growth over time</div>
+                    <div class="chart-container">
+                        <canvas id="chart-totals"></canvas>
+                    </div>
+                </div>
+                <div class="chart-panel">
+                    <h3>Draw Rate Over Time</h3>
+                    <div class="chart-subtitle">Percentage of matches ending in a draw</div>
+                    <div class="chart-container">
+                        <canvas id="chart-draws"></canvas>
+                    </div>
+                </div>
+                <div class="chart-panel">
+                    <h3>Tournament Attendance</h3>
+                    <div class="chart-subtitle">Total attendance figures across tournaments</div>
+                    <div class="chart-container">
+                        <canvas id="chart-attendance"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Era Analysis -->
+            <div class="insight-panel" id="era-panel" style="margin-top: var(--space-2xl);">
+                <h3>Era Comparison</h3>
+                <div id="era-content"></div>
+            </div>
+        </div>
+
+        <!-- Tab: Continental Dominance -->
+        <div class="tab-content" id="tab-continental" style="display:none;">
+            <div class="chart-grid">
+                <div class="chart-panel">
+                    <h3>Titles by Continent</h3>
+                    <div class="chart-subtitle">World Cup wins distributed by confederation</div>
+                    <div class="chart-container">
+                        <canvas id="chart-continental-titles"></canvas>
+                    </div>
+                </div>
+                <div class="chart-panel">
+                    <h3>Deep Tournament Runs</h3>
+                    <div class="chart-subtitle">Semi-finals and beyond by confederation</div>
+                    <div class="chart-container">
+                        <canvas id="chart-continental-semis"></canvas>
+                    </div>
+                </div>
+                <div class="chart-panel full-width">
+                    <h3>Competitive Balance</h3>
+                    <div class="chart-subtitle">Winner diversity and entropy analysis</div>
+                    <div class="chart-container">
+                        <canvas id="chart-balance"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-panel" id="balance-insights">
+                <h3>Competitive Balance Insights</h3>
+                <div id="balance-content"></div>
+            </div>
+        </div>
+
+        <!-- Tab: Team Analysis -->
+        <div class="tab-content" id="tab-teams" style="display:none;">
+            <div class="controls">
+                <div class="control-group">
+                    <label>Select Team</label>
+                    <select id="team-select" onchange="loadTeamData()">
+                        <option value="">Choose a team...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="team-dashboard" style="display:none;">
+                <div class="kpi-row" id="team-kpi-row"></div>
+                <div class="chart-grid">
+                    <div class="chart-panel">
+                        <h3>Tournament Performance</h3>
+                        <div class="chart-subtitle">Stage reached in each World Cup</div>
+                        <div class="chart-container">
+                            <canvas id="chart-team-history"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-panel">
+                        <h3>Consistency Profile</h3>
+                        <div class="chart-subtitle">Radar chart of team metrics</div>
+                        <div class="chart-container">
+                            <canvas id="chart-team-radar"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-panel" id="team-matches-panel">
+                    <h3>Key Matches</h3>
+                    <div id="team-matches-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Comparison -->
+        <div class="tab-content" id="tab-comparison" style="display:none;">
+            <div class="controls">
+                <div class="control-group">
+                    <label>Team 1</label>
+                    <select id="compare-team1">
+                        <option value="">Select team...</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Team 2</label>
+                    <select id="compare-team2">
+                        <option value="">Select team...</option>
+                    </select>
+                </div>
+                <div class="control-group" style="justify-content: flex-end;">
+                    <label>&nbsp;</label>
+                    <button class="compare-btn" onclick="loadComparison()">
+                        Compare →
+                    </button>
+                </div>
+            </div>
+
+            <div id="comparison-dashboard" style="display:none;">
+                <div class="chart-grid">
+                    <div class="chart-panel full-width">
+                        <h3>Head-to-Head Comparison</h3>
+                        <div class="chart-subtitle">Side-by-side performance metrics</div>
+                        <div class="chart-container">
+                            <canvas id="chart-comparison-radar"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="comparison-grid" id="comparison-details"></div>
+            </div>
+        </div>
+
+        <!-- Team Consistency Rankings (always visible below tabs) -->
+        <div class="insight-panel" style="margin-top: var(--space-2xl);">
+            <h3>Team Consistency Rankings</h3>
+            <div style="overflow-x: auto;">
+                <table class="data-table" id="consistency-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Team</th>
+                            <th>Appearances</th>
+                            <th>Titles</th>
+                            <th>Finals</th>
+                            <th>Semi-finals</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="consistency-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>
+            World Cup Intelligence — <a href="methodology.html">Data Sources & Methodology</a>
+        </p>
+    </footer>
+
+    <script>
+        const API = '';
+        let chartsMap = {};
+
+        // ─── Tab Switching ─────────────────────────
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(`tab-${tabName}`).style.display = 'block';
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+
+            // Lazy load continental/team data
+            if (tabName === 'continental' && !chartsMap['continental-titles']) loadContinentalData();
+            if (tabName === 'teams' && !document.getElementById('team-select').options.length > 1) loadTeamsList();
+            if (tabName === 'comparison') loadTeamsForComparison();
+        }
+
+        // ─── Utility ──────────────────────────────
+        function getChartColors(count) {
+            const palette = [
+                '#1a1a1a', '#3366ff', '#22a867', '#e74c3c',
+                '#7c3aed', '#0891b2', '#e67e22', '#ec4899',
+                '#14b8a6', '#a855f7', '#c8901e', '#ef4444'
+            ];
+            return palette.slice(0, count);
+        }
+
+        function destroyChart(id) {
+            if (chartsMap[id]) {
+                chartsMap[id].destroy();
+                delete chartsMap[id];
+            }
+        }
+
+        const chartDefaults = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: '#999', font: { family: 'Inter' } } },
+                tooltip: {
+                    backgroundColor: '#1a1a1a',
+                    titleColor: '#fff',
+                    bodyColor: '#ccc',
+                    borderColor: '#333',
+                    borderWidth: 1,
+                    cornerRadius: 10,
+                    padding: 12
+                }
+            },
+            scales: {
+                x: { ticks: { color: '#999', font: { family: 'Inter', size: 11 } }, grid: { color: '#f0f0f0' } },
+                y: { ticks: { color: '#999', font: { family: 'Inter', size: 11 } }, grid: { color: '#f0f0f0' } }
+            }
+        };
+
+        // ─── Load Tournament Trends ────────────────
+        async function loadTrends() {
+            try {
+                const res = await fetch(`${API}/api/trends/goals`);
+                const json = await res.json();
+                const data = json.data;
+
+                // KPIs
+                const latest = data[data.length - 1];
+                const totalGoals = data.reduce((s, d) => s + d.goals, 0);
+                const totalMatches = data.reduce((s, d) => s + d.matches, 0);
+                const avgGPM = (totalGoals / totalMatches).toFixed(2);
+
+                document.getElementById('kpi-row').innerHTML = `
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${data.length}</div>
+                        <div class="kpi-label">Tournaments</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${totalMatches.toLocaleString()}</div>
+                        <div class="kpi-label">Total Matches</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${totalGoals.toLocaleString()}</div>
+                        <div class="kpi-label">Total Goals</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${avgGPM}</div>
+                        <div class="kpi-label">Avg Goals/Match</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${latest.winner}</div>
+                        <div class="kpi-label">Latest Champion</div>
+                    </div>
+                `;
+
+                const years = data.map(d => d.year);
+
+                // Goals per match chart
+                destroyChart('gpm');
+                chartsMap['gpm'] = new Chart(document.getElementById('chart-gpm'), {
+                    type: 'line',
+                    data: {
+                        labels: years,
+                        datasets: [{
+                            label: 'Goals per Match',
+                            data: data.map(d => d.goals_per_match),
+                            borderColor: '#1a1a1a',
+                            backgroundColor: 'rgba(26, 26, 26, 0.06)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointHoverRadius: 7,
+                            pointBackgroundColor: '#1a1a1a',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        ...chartDefaults,
+                        plugins: {
+                            ...chartDefaults.plugins,
+                            annotation: {}
+                        }
+                    }
+                });
+
+                // Totals chart
+                destroyChart('totals');
+                chartsMap['totals'] = new Chart(document.getElementById('chart-totals'), {
+                    type: 'bar',
+                    data: {
+                        labels: years,
+                        datasets: [
+                            {
+                                label: 'Goals',
+                                data: data.map(d => d.goals),
+                                backgroundColor: '#1a1a1a',
+                                borderRadius: 4
+                            },
+                            {
+                                label: 'Matches',
+                                data: data.map(d => d.matches),
+                                backgroundColor: 'rgba(26, 26, 26, 0.3)',
+                                borderRadius: 4
+                            }
+                        ]
+                    },
+                    options: chartDefaults
+                });
+
+                // Draw rate chart
+                destroyChart('draws');
+                chartsMap['draws'] = new Chart(document.getElementById('chart-draws'), {
+                    type: 'line',
+                    data: {
+                        labels: years,
+                        datasets: [{
+                            label: 'Draw Rate',
+                            data: data.map(d => (d.draw_rate * 100).toFixed(1)),
+                            borderColor: '#22a867',
+                            backgroundColor: 'rgba(34, 168, 103, 0.06)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            pointHoverRadius: 7,
+                            pointBackgroundColor: '#22a867',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        ...chartDefaults,
+                        scales: {
+                            ...chartDefaults.scales,
+                            y: { ...chartDefaults.scales.y, ticks: { ...chartDefaults.scales.y.ticks, callback: v => v + '%' } }
+                        }
+                    }
+                });
+
+                // Attendance chart
+                destroyChart('attendance');
+                chartsMap['attendance'] = new Chart(document.getElementById('chart-attendance'), {
+                    type: 'bar',
+                    data: {
+                        labels: years,
+                        datasets: [{
+                            label: 'Attendance',
+                            data: data.map(d => d.attendance),
+                            backgroundColor: data.map((d, i) => {
+                                const peak = Math.max(...data.map(x => x.attendance));
+                                return d.attendance === peak ? '#1a1a1a' : 'rgba(26, 26, 26, 0.25)';
+                            }),
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        ...chartDefaults,
+                        scales: {
+                            ...chartDefaults.scales,
+                            y: { ...chartDefaults.scales.y, ticks: { ...chartDefaults.scales.y.ticks, callback: v => (v / 1e6).toFixed(1) + 'M' } }
+                        },
+                        plugins: { ...chartDefaults.plugins, legend: { display: false } }
+                    }
+                });
+
+                // Load era analysis
+                loadEraAnalysis();
+
+            } catch (err) {
+                console.error('Failed to load trends:', err);
+            }
+        }
+
+        // ─── Load Era Analysis ─────────────────────
+        async function loadEraAnalysis() {
+            try {
+                const res = await fetch(`${API}/api/trends/eras`);
+                const json = await res.json();
+                const data = json.data;
+
+                let html = '<div class="chart-grid" style="margin-bottom: 0;">';
+                data.forEach(era => {
+                    html += `
+                        <div class="chart-panel" style="grid-column: span 1;">
+                            <h3>${era.era}</h3>
+                            <div class="chart-subtitle">${era.tournaments} tournaments · ${era.total_matches} matches</div>
+                            <div style="margin-top: var(--space-md);">
+                                <div class="insight-item">
+                                    <div class="insight-label">Avg Goals/Match</div>
+                                    <div class="insight-value" style="font-size: 1.25rem;">${era.avg_goals_per_match}</div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-label">Total Goals</div>
+                                    <div class="insight-value" style="font-size: 1.25rem;">${era.total_goals.toLocaleString()}</div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-label">Avg Draw Rate</div>
+                                    <div class="insight-value" style="font-size: 1.25rem;">${(era.avg_draw_rate * 100).toFixed(1)}%</div>
+                                </div>
+                                <div class="insight-item">
+                                    <div class="insight-label">Winners</div>
+                                    <div class="insight-desc">${era.winners.join(', ')}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                document.getElementById('era-content').innerHTML = html;
+
+            } catch (err) {
+                console.error('Failed to load era analysis:', err);
+            }
+        }
+
+        // ─── Load Continental Data ─────────────────
+        async function loadContinentalData() {
+            try {
+                const [contRes, balRes] = await Promise.all([
+                    fetch(`${API}/api/trends/continental`),
+                    fetch(`${API}/api/trends/balance`)
+                ]);
+                const contJson = await contRes.json();
+                const balJson = await balRes.json();
+
+                const contData = contJson.data;
+                const balData = balJson.data;
+
+                // Continental titles
+                destroyChart('continental-titles');
+                chartsMap['continental-titles'] = new Chart(document.getElementById('chart-continental-titles'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: contData.map(d => d.continent),
+                        datasets: [{
+                            data: contData.map(d => d.titles),
+                            backgroundColor: getChartColors(contData.length),
+                            borderWidth: 0,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: '#999', font: { family: 'Inter' }, padding: 16 }
+                            },
+                            tooltip: chartDefaults.plugins.tooltip
+                        }
+                    }
+                });
+
+                // Deep runs
+                destroyChart('continental-semis');
+                chartsMap['continental-semis'] = new Chart(document.getElementById('chart-continental-semis'), {
+                    type: 'bar',
+                    data: {
+                        labels: contData.map(d => d.continent),
+                        datasets: [{
+                            label: 'Semi-final+ appearances',
+                            data: contData.map(d => d.semi_final_plus),
+                            backgroundColor: getChartColors(contData.length),
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        scales: {
+                            x: { beginAtZero: true, ticks: { color: '#999', font: { family: 'Inter', size: 11 } }, grid: { color: '#f0f0f0' } },
+                            y: { ticks: { color: '#999', font: { family: 'Inter', size: 11 } }, grid: { display: false } }
+                        },
+                        plugins: { ...chartDefaults.plugins, legend: { display: false } }
+                    }
+                });
+
+                // Competitive balance - winner distribution
+                const winners = Object.entries(balData.winner_distribution);
+                destroyChart('balance');
+                chartsMap['balance'] = new Chart(document.getElementById('chart-balance'), {
+                    type: 'bar',
+                    data: {
+                        labels: winners.map(w => w[0]),
+                        datasets: [{
+                            label: 'Titles Won',
+                            data: winners.map(w => w[1]),
+                            backgroundColor: winners.map((w, i) => getChartColors(12)[i % 12]),
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        ...chartDefaults,
+                        scales: {
+                            ...chartDefaults.scales,
+                            y: { ...chartDefaults.scales.y, beginAtZero: true }
+                        },
+                        plugins: { ...chartDefaults.plugins, legend: { display: false } }
+                    }
+                });
+
+                // Balance insights
+                document.getElementById('balance-content').innerHTML = `
+                    <div class="kpi-row">
+                        <div class="kpi-tile">
+                            <div class="kpi-value">${balData.unique_winners}</div>
+                            <div class="kpi-label">Unique Winners</div>
+                        </div>
+                        <div class="kpi-tile">
+                            <div class="kpi-value">${balData.shannon_entropy}</div>
+                            <div class="kpi-label">Shannon Entropy</div>
+                        </div>
+                        <div class="kpi-tile">
+                            <div class="kpi-value">${(balData.normalized_entropy * 100).toFixed(0)}%</div>
+                            <div class="kpi-label">Normalized Balance</div>
+                        </div>
+                        <div class="kpi-tile">
+                            <div class="kpi-value">${balData.competitiveness_rating}</div>
+                            <div class="kpi-label">Rating</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: var(--space-md);">
+                        Shannon entropy measures the diversity of World Cup winners. A higher value indicates more competitive balance.
+                        The normalized entropy (${(balData.normalized_entropy * 100).toFixed(0)}%) shows the balance relative to the theoretical maximum if all ${balData.unique_winners} winners had equal titles.
+                    </p>
+                `;
+
+            } catch (err) {
+                console.error('Failed to load continental data:', err);
+            }
+        }
+
+        // ─── Load Team Data ───────────────────────
+        async function loadTeamsList() {
+            try {
+                const res = await fetch(`${API}/api/teams/consistency`);
+                const json = await res.json();
+
+                const select = document.getElementById('team-select');
+                if (select.options.length <= 1) {
+                    json.data.forEach(team => {
+                        const opt = document.createElement('option');
+                        opt.value = team.team;
+                        opt.textContent = `${team.team} (${team.appearances} apps, ${team.titles} titles)`;
+                        select.appendChild(opt);
+                    });
+                }
+            } catch (err) {
+                console.error('Failed to load teams:', err);
+            }
+        }
+
+        async function loadTeamData() {
+            const team = document.getElementById('team-select').value;
+            if (!team) {
+                document.getElementById('team-dashboard').style.display = 'none';
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API}/api/team/${encodeURIComponent(team)}/history`);
+                const json = await res.json();
+                const data = json.data;
+
+                document.getElementById('team-dashboard').style.display = 'block';
+
+                // KPIs
+                const c = data.consistency || {};
+                document.getElementById('team-kpi-row').innerHTML = `
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${c.appearances || 0}</div>
+                        <div class="kpi-label">Appearances</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${c.titles || 0}</div>
+                        <div class="kpi-label">Titles</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${c.finals_lost || 0}</div>
+                        <div class="kpi-label">Finals Lost</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-value">${c.consistency_score || 0}</div>
+                        <div class="kpi-label">Consistency Score</div>
+                    </div>
+                `;
+
+                // Team history bar chart (stage reached per year)
+                const history = data.history;
+                const stageMap = { 'Winner': 7, 'Final': 6, 'Semi-final': 5, 'Quarter-final': 4, 'Round of 16': 3, 'Group': 2 };
+                const years = history.appearances;
+
+                const stageData = years.map(y => {
+                    if (history.titles.includes(y)) return 7;
+                    if (history.finals.includes(y)) return 6;
+                    if (history.semi_finals.includes(y)) return 5;
+                    return 2; // Group stage default
+                });
+
+                const stageColors = stageData.map(v => {
+                    if (v === 7) return '#1a1a1a';
+                    if (v === 6) return '#3366ff';
+                    if (v === 5) return '#22a867';
+                    return '#ccc';
+                });
+
+                destroyChart('team-history');
+                chartsMap['team-history'] = new Chart(document.getElementById('chart-team-history'), {
+                    type: 'bar',
+                    data: {
+                        labels: years,
+                        datasets: [{
+                            label: 'Stage Reached',
+                            data: stageData,
+                            backgroundColor: stageColors,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        ...chartDefaults,
+                        plugins: { ...chartDefaults.plugins, legend: { display: false } },
+                        scales: {
+                            ...chartDefaults.scales,
+                            y: {
+                                ...chartDefaults.scales.y,
+                                ticks: {
+                                    ...chartDefaults.scales.y.ticks,
+                                    callback: v => ['', '', 'Group', 'R16', 'QF', 'SF', 'Final', 'Winner'][v] || ''
+                                },
+                                min: 0, max: 7
+                            }
+                        }
+                    }
+                });
+
+                // Team radar
+                destroyChart('team-radar');
+                chartsMap['team-radar'] = new Chart(document.getElementById('chart-team-radar'), {
+                    type: 'radar',
+                    data: {
+                        labels: ['Appearances', 'Titles', 'Finals', 'Semi-finals', 'Consistency', 'Knockout Rate'],
+                        datasets: [{
+                            label: team,
+                            data: [
+                                Math.min(c.appearances / 22 * 100, 100),
+                                Math.min(c.titles / 5 * 100, 100),
+                                Math.min((c.finals_lost || 0) / 3 * 100, 100),
+                                Math.min((c.semi_finals || 0) / 5 * 100, 100),
+                                Math.min(c.consistency_score / 3 * 100, 100),
+                                Math.min(c.knockout_conversion * 100, 100)
+                            ],
+                            backgroundColor: 'rgba(26, 26, 26, 0.06)',
+                            borderColor: '#1a1a1a',
+                            borderWidth: 2,
+                            pointBackgroundColor: '#1a1a1a'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                ticks: { display: false },
+                                grid: { color: '#f0f0f0' },
+                                pointLabels: { color: '#999', font: { family: 'Inter', size: 11 } },
+                                suggestedMin: 0, suggestedMax: 100
+                            }
+                        },
+                        plugins: {
+                            legend: { labels: { color: '#999', font: { family: 'Inter' } } },
+                            tooltip: chartDefaults.plugins.tooltip
+                        }
+                    }
+                });
+
+                // Matches table
+                const matches = data.matches || [];
+                if (matches.length) {
+                    let html = '<table class="data-table"><thead><tr><th>Year</th><th>Stage</th><th>Match</th><th>Score</th></tr></thead><tbody>';
+                    matches.forEach(m => {
+                        html += `<tr>
+                            <td>${m.year}</td>
+                            <td>${m.stage}</td>
+                            <td>${m.home} vs ${m.away}</td>
+                            <td class="highlight-cell">${m.home_goals}–${m.away_goals}${m.penalties ? ' (pen: ' + m.penalties + ')' : ''}</td>
+                        </tr>`;
+                    });
+                    html += '</tbody></table>';
+                    document.getElementById('team-matches-content').innerHTML = html;
+                }
+
+            } catch (err) {
+                console.error('Failed to load team data:', err);
+            }
+        }
+
+        // Load Comparison
+        function loadTeamsForComparison() {
+            const selects = ['compare-team1', 'compare-team2'];
+            selects.forEach(id => {
+                const select = document.getElementById(id);
+                if (select.options.length <= 1) {
+                    fetch(`${API}/api/teams/consistency`)
+                        .then(r => r.json())
+                        .then(json => {
+                            json.data.forEach(team => {
+                                const opt = document.createElement('option');
+                                opt.value = team.team;
+                                opt.textContent = team.team;
+                                select.appendChild(opt);
+                            });
+                        });
+                }
+            });
+        }
+
+        async function loadComparison() {
+            const team1 = document.getElementById('compare-team1').value;
+            const team2 = document.getElementById('compare-team2').value;
+            if (!team1 || !team2) return;
+
+            try {
+                const res = await fetch(`${API}/api/comparison?team1=${encodeURIComponent(team1)}&team2=${encodeURIComponent(team2)}`);
+                const json = await res.json();
+                const data = json.data;
+
+                document.getElementById('comparison-dashboard').style.display = 'block';
+
+                const t1 = data[team1];
+                const t2 = data[team2];
+                const c1 = t1.consistency || {};
+                const c2 = t2.consistency || {};
+
+                // Radar comparison
+                destroyChart('comparison-radar');
+                chartsMap['comparison-radar'] = new Chart(document.getElementById('chart-comparison-radar'), {
+                    type: 'radar',
+                    data: {
+                        labels: ['Appearances', 'Titles', 'Finals', 'Semi-finals', 'Consistency', 'Knockout Rate'],
+                        datasets: [
+                            {
+                                label: team1,
+                                data: [
+                                    Math.min((c1.appearances || 0) / 22 * 100, 100),
+                                    Math.min((c1.titles || 0) / 5 * 100, 100),
+                                    Math.min((c1.finals_lost || 0) / 3 * 100, 100),
+                                    Math.min((c1.semi_finals || 0) / 5 * 100, 100),
+                                    Math.min((c1.consistency_score || 0) / 3 * 100, 100),
+                                    Math.min((c1.knockout_conversion || 0) * 100, 100)
+                                ],
+                                backgroundColor: 'rgba(26, 26, 26, 0.06)',
+                                borderColor: '#1a1a1a',
+                                borderWidth: 2,
+                                pointBackgroundColor: '#1a1a1a'
+                            },
+                            {
+                                label: team2,
+                                data: [
+                                    Math.min((c2.appearances || 0) / 22 * 100, 100),
+                                    Math.min((c2.titles || 0) / 5 * 100, 100),
+                                    Math.min((c2.finals_lost || 0) / 3 * 100, 100),
+                                    Math.min((c2.semi_finals || 0) / 5 * 100, 100),
+                                    Math.min((c2.consistency_score || 0) / 3 * 100, 100),
+                                    Math.min((c2.knockout_conversion || 0) * 100, 100)
+                                ],
+                                backgroundColor: 'rgba(51, 102, 255, 0.08)',
+                                borderColor: '#3366ff',
+                                borderWidth: 2,
+                                pointBackgroundColor: '#3366ff'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                ticks: { display: false },
+                                grid: { color: '#f0f0f0' },
+                                pointLabels: { color: '#999', font: { family: 'Inter', size: 12 } },
+                                suggestedMin: 0, suggestedMax: 100
+                            }
+                        },
+                        plugins: {
+                            legend: { labels: { color: '#999', font: { family: 'Inter' } } },
+                            tooltip: chartDefaults.plugins.tooltip
+                        }
+                    }
+                });
+
+                // Details grid
+                document.getElementById('comparison-details').innerHTML = `
+                    <div class="comparison-team">
+                        <h3 style="margin-bottom: var(--space-lg);">${team1}</h3>
+                        <div class="insight-item">
+                            <div class="insight-label">Appearances</div>
+                            <div class="insight-value" style="font-size:1.25rem;">${c1.appearances || 0}</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Titles</div>
+                            <div class="insight-value" style="font-size:1.25rem;">${c1.titles || 0}</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Best Finish</div>
+                            <div class="insight-desc">${c1.best_finish || 'N/A'}</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Consistency Score</div>
+                            <div class="insight-value" style="font-size:1.25rem;">${c1.consistency_score || 0}</div>
+                        </div>
+                    </div>
+                    <div class="comparison-vs">VS</div>
+                    <div class="comparison-team">
+                        <h3 style="color: var(--accent-blue); margin-bottom: var(--space-lg);">${team2}</h3>
+                        <div class="insight-item">
+                            <div class="insight-label">Appearances</div>
+                            <div class="insight-value" style="font-size:1.25rem;">${c2.appearances || 0}</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Titles</div>
+                            <div class="insight-value" style="font-size:1.25rem;">${c2.titles || 0}</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Best Finish</div>
+                            <div class="insight-desc">${c2.best_finish || 'N/A'}</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Consistency Score</div>
+                            <div class="insight-value" style="font-size:1.25rem;">${c2.consistency_score || 0}</div>
+                        </div>
+                    </div>
+                `;
+
+            } catch (err) {
+                console.error('Failed to load comparison:', err);
+            }
+        }
+
+        // ─── Load Consistency Table ───────────────
+        async function loadConsistencyTable() {
+            try {
+                const res = await fetch(`${API}/api/teams/consistency`);
+                const json = await res.json();
+
+                const tbody = document.getElementById('consistency-tbody');
+                tbody.innerHTML = json.data.map((t, i) => `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td class="highlight-cell">${t.team}</td>
+                        <td>${t.appearances}</td>
+                        <td style="color: var(--accent-gold); font-weight: 600;">${t.titles}</td>
+                        <td>${t.finals_lost}</td>
+                        <td>${t.semi_finals}</td>
+                        <td style="color: var(--accent-cyan);">${t.consistency_score}</td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                console.error('Failed to load consistency:', err);
+            }
+        }
+
+        // ─── Initialize ──────────────────────────
+        async function init() {
+            await Promise.all([
+                loadTrends(),
+                loadConsistencyTable()
+            ]);
+            loadTeamsList();
+        }
+
+        init();
+
+        // Nav scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            nav.style.background = window.scrollY > 50 ? 'rgba(250, 250, 250, 0.97)' : 'rgba(250, 250, 250, 0.92)';
+        });
+    </script>
+</body>
+
+</html>

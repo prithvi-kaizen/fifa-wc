@@ -1,0 +1,96 @@
+[
+  {
+    "era": "Pre-1970 (1930-1966)",
+    "tournaments": 8,
+    "total_matches": 200,
+    "total_goals": 756,
+    "avg_goals_per_match": 3.78,
+    "avg_teams": 15.1,
+    "avg_draw_rate": 0.031,
+    "winners": [
+      "Uruguay",
+      "Italy",
+      "Italy",
+      "Uruguay",
+      "West Germany",
+      "Brazil",
+      "Brazil",
+      "England"
+    ],
+    "unique_winners": 5,
+    "dominant_teams": [
+      "Italy",
+      "Uruguay",
+      "England",
+      "Brazil",
+      "West Germany"
+    ]
+  },
+  {
+    "era": "1970-1998",
+    "tournaments": 8,
+    "total_matches": 380,
+    "total_goals": 999,
+    "avg_goals_per_match": 2.63,
+    "avg_teams": 22.0,
+    "avg_draw_rate": 0.154,
+    "winners": [
+      "Brazil",
+      "West Germany",
+      "Argentina",
+      "Italy",
+      "Argentina",
+      "West Germany",
+      "Brazil",
+      "France"
+    ],
+    "unique_winners": 5,
+    "dominant_teams": [
+      "Italy",
+      "Argentina",
+      "France",
+      "Brazil",
+      "West Germany"
+    ]
+  },
+  {
+    "era": "2002-2014",
+    "tournaments": 4,
+    "total_matches": 256,
+    "total_goals": 624,
+    "avg_goals_per_match": 2.44,
+    "avg_teams": 32.0,
+    "avg_draw_rate": 0.083,
+    "winners": [
+      "Brazil",
+      "Italy",
+      "Spain",
+      "Germany"
+    ],
+    "unique_winners": 4,
+    "dominant_teams": [
+      "Spain",
+      "Germany",
+      "Brazil",
+      "Italy"
+    ]
+  },
+  {
+    "era": "2018-2022",
+    "tournaments": 2,
+    "total_matches": 128,
+    "total_goals": 341,
+    "avg_goals_per_match": 2.66,
+    "avg_teams": 32.0,
+    "avg_draw_rate": 0.267,
+    "winners": [
+      "France",
+      "Argentina"
+    ],
+    "unique_winners": 2,
+    "dominant_teams": [
+      "France",
+      "Argentina"
+    ]
+  }
+]

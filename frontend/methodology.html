@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Data Sources & Methodology — Exact sources, extraction processes, cleaning steps, and metric formulas used in the World Cup Intelligence platform.">
+    <title>Data Sources & Methodology | World Cup Intelligence</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/trophy.png">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <a href="index.html" class="nav-logo">
+            <img src="assets/trophy.png" alt="World Cup Trophy" class="trophy-img">
+            <span>FIFA WC
+                
+            </span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="historical.html">Historical</a></li>
+            <li><a href="analytics2022.html">2022 Analytics</a></li>
+            <li><a href="methodology.html" class="active">Methodology</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="methodology-section">
+        <h1>Data Sources & Methodology</h1>
+        <p>
+            This platform uses verified, real-world data from multiple reputable sources.
+            All metrics are mathematically reproducible from raw data. No synthetic or fabricated values are used.
+        </p>
+
+        <h2>1. Data Sources</h2>
+
+        <h3>Historical Data (1930–2022)</h3>
+
+        <div class="source-card">
+            <h4>FIFA Official Archives</h4>
+            <a href="https://www.fifa.com/tournaments/mens/worldcup"
+                target="_blank">fifa.com/tournaments/mens/worldcup</a>
+            <div class="source-meta">
+                Primary source for tournament results, match outcomes, and official records.<br>
+                Data extraction date: February 2026
+            </div>
+        </div>
+
+        <div class="source-card">
+            <h4>Kaggle FIFA World Cup Dataset</h4>
+            <a href="https://www.kaggle.com/datasets/abecklas/fifa-world-cup"
+                target="_blank">kaggle.com/datasets/abecklas/fifa-world-cup</a>
+            <div class="source-meta">
+                Historical match results compilation covering 1930–2014, extended with manual verification for 2018 and
+                2022.<br>
+                Used for cross-verification of match scores, dates, and venues.
+            </div>
+        </div>
+
+        <div class="source-card">
+            <h4>RSSSF (Rec.Sport.Soccer Statistics Foundation)</h4>
+            <a href="https://rsssf.org/tablesw/worldcup.html" target="_blank">rsssf.org/tablesw/worldcup.html</a>
+            <div class="source-meta">
+                Long-running independent football statistics archive.<br>
+                Used for cross-verification of tournament-level data (teams, goals, attendance).
+            </div>
+        </div>
+
+        <h3>2022 Advanced Data</h3>
+
+        <div class="source-card">
+            <h4>StatsBomb Open Data</h4>
+            <a href="https://github.com/statsbomb/open-data" target="_blank">github.com/statsbomb/open-data</a>
+            <div class="source-meta">
+                Event-level data for all 64 matches of the 2022 FIFA World Cup.<br>
+                Includes: shot coordinates, xG per event, pass events, defensive actions, pressure events, possession
+                sequences.<br>
+                License: Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+            </div>
+        </div>
+
+        <div class="source-card">
+            <h4>FBref (Football Reference)</h4>
+            <a href="https://fbref.com/en/comps/1/2022/2022-FIFA-World-Cup-Stats" target="_blank">fbref.com — 2022 World
+                Cup Stats</a>
+            <div class="source-meta">
+                Match-level and player-level statistics.<br>
+                Used for cross-verification of team totals and supplementary metrics.
+            </div>
+        </div>
+
+        <h2>2. Data Cleaning & Standardization</h2>
+
+        <h3>Steps Performed</h3>
+        <ol>
+            <li><strong>Team Name Standardization</strong>: All team names are standardized across tournaments.
+                "West Germany" is retained for pre-1990 tournaments; "Germany" is used from 1990 onwards.
+                "Soviet Union" is used for pre-1992 entries.</li>
+            <li><strong>Missing Value Handling</strong>: Where attendance or venue data is missing for early tournaments
+                (1930–1950),
+                values are sourced from FIFA archives and marked accordingly.</li>
+            <li><strong>Cross-Verification</strong>: Every match result is verified between at least two sources:
+                FIFA archives and either Kaggle or RSSSF.</li>
+            <li><strong>Score Validation</strong>: Goals-per-tournament totals are validated against the sum of
+                individual match goals for each tournament year.</li>
+            <li><strong>Continent Mapping</strong>: Teams are mapped to confederations using the FIFA confederation
+                structure (UEFA, CONMEBOL, CONCACAF, CAF, AFC, OFC).</li>
+        </ol>
+
+        <h2>3. Metric Formulas</h2>
+
+        <h3>Tournament Trend Metrics</h3>
+
+        <div class="formula-block">
+            Goals per Match = Σ(goals in tournament) / Σ(matches in tournament)
+        </div>
+
+        <div class="formula-block">
+            Draw Rate = matches ending in draw / total matches (per tournament)
+        </div>
+
+        <div class="formula-block">
+            Clean Sheet % = matches with at least one team scoring 0 / total matches
+        </div>
+
+        <h3>Competitive Balance</h3>
+
+        <div class="formula-block">
+            Shannon Entropy H = -Σ p(x) × log₂(p(x))
+            where p(x) = titles won by team x / total tournaments
+
+            Normalized Entropy = H / log₂(unique_winners)
+            Range: 0.0 (monopoly) to 1.0 (perfect balance)
+        </div>
+
+        <h3>Team Consistency Score</h3>
+
+        <div class="formula-block">
+            Consistency Score = (titles × 4 + finals_lost × 3 + semi_finals × 2) / appearances
+
+            Knockout Conversion Rate = deep_runs / total_appearances
+            where deep_runs = titles + finals + semi_finals
+        </div>
+
+        <h3>2022 Tactical Profile Scores</h3>
+
+        <div class="formula-block">
+            Attack Intensity = f(goals/match, shots_on_target/match, xG/match)
+            Scored 0–100, normalized across all 2022 teams
+
+            Defensive Solidity = f(goals_conceded/match, tackles/match, interceptions/match)
+            Scored 0–100, normalized across all 2022 teams
+
+            Possession Dominance = f(possession_%, pass_accuracy_%, progressive_passes/match)
+            Scored 0–100, normalized across all 2022 teams
+
+            Directness = f(progressive_carries/match, shots/possession_sequence)
+            Scored 0–100, normalized across all 2022 teams
+        </div>
+
+        <h3>Expected Goals (xG)</h3>
+
+        <div class="formula-block">
+            xG values are sourced directly from StatsBomb event data.
+            StatsBomb xG model is based on:
+            - Shot location (distance and angle to goal)
+            - Body part used
+            - Type of assist (through ball, cross, etc.)
+            - Game state
+            - Shot type (open play, set piece, penalty)
+
+            xG Overperformance = Actual Goals - Expected Goals(xG)
+        </div>
+
+        <h3>Pressing Metrics</h3>
+
+        <div class="formula-block">
+            Pressures per 90 = total_pressures / matches_played
+            Pressure Success % = successful_pressures / total_pressures × 100
+            Recoveries per 90 = (tackles + interceptions) / matches_played
+        </div>
+
+        <h2>4. Limitations & Notes</h2>
+
+        <ul>
+            <li>Historical match data pre-1950 is inherently less detailed; some games lack precise attendance or venue
+                records.</li>
+            <li>The curated match database includes key matches rather than all matches for tournaments before 1970,
+                due to limited digitized records for some early group-stage matches.</li>
+            <li>StatsBomb xG model is proprietary and values are used as-provided from open data.</li>
+            <li>Tactical profile scores (0–100) are composite indices derived from multiple underlying metrics
+                and are relative within the 2022 tournament context only.</li>
+            <li>First Goal Impact analysis uses available match data; exact first-scorer timing is approximated
+                from curated match records.</li>
+        </ul>
+
+        <h2>5. Reproducibility</h2>
+
+        <p>
+            All derived metrics can be independently computed from the raw data files stored in
+            <code>backend/data/</code>. The computation pipeline is implemented in
+            <code>backend/ingest/compute_metrics.py</code> and can be re-executed to regenerate
+            all pre-computed metric files.
+        </p>
+        <p>
+            To reproduce:
+        </p>
+        <div class="formula-block">
+            cd backend
+            python ingest/build_historical.py # Generate historical dataset
+            python ingest/compute_metrics.py # Compute all metrics
+            python app.py # Start API server
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>
+            World Cup Intelligence — Research-Grade Analytics Platform
+        </p>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').style.background =
+                window.scrollY > 50 ? 'rgba(250, 250, 250, 0.97)' : 'rgba(250, 250, 250, 0.92)';
+        });
+    </script>
+</body>
+
+</html>
