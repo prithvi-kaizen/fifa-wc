@@ -2,7 +2,7 @@
 
 A visual analytics platform covering every FIFA World Cup from 1930 to 2022. Built with a Python/Flask backend serving pre-computed metrics and a vanilla HTML/CSS/JS frontend with Chart.js visualizations.
 
-**Live Demo** -- [coming soon]
+**Live Demo** -- https://fifa-wc-analytics.vercel.app
 
 ---
 
